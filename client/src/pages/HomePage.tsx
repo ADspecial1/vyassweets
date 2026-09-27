@@ -9,7 +9,7 @@ import {
 import { getCategories, getProducts } from '../api/catalog';
 import type { Category, Product } from '../types';
 import { formatINR } from '../lib/format';
-import { WM, sweetImage } from '../lib/sweetImage';
+import { IMG, sweetImage, categoryImage } from '../lib/sweetImage';
 import { useCartStore } from '../store/cart';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
@@ -28,10 +28,10 @@ import CinematicHero from '../components/CinematicHero';
 ══════════════════════════════════════════════════════════════════════ */
 
 const FEATURED_SWEETS = [
-  { id: 1, name: 'Kaju Katli',  hindi: 'काजू कतली',   image: WM('Kaju_barfi.jpg') },
-  { id: 2, name: 'Besan Ladoo', hindi: 'बेसन लड्डू',  image: WM('Motichoor_Laddu.jpg') },
-  { id: 3, name: 'Kesar Barfi', hindi: 'केसर बर्फी',  image: WM('Burfi.jpg') },
-  { id: 4, name: 'Gulab Jamun', hindi: 'गुलाब जामुन', image: WM('Gulab_jamun.jpg') },
+  { id: 1, name: 'Kaju Katli',  hindi: 'काजू कतली',   image: IMG.kajuKatli },
+  { id: 2, name: 'Besan Ladoo', hindi: 'बेसन लड्डू',  image: IMG.besanLadoo },
+  { id: 3, name: 'Kesar Barfi', hindi: 'केसर बर्फी',  image: IMG.kesarBarfi },
+  { id: 4, name: 'Gulab Jamun', hindi: 'गुलाब जामुन', image: IMG.gulabJamun },
 ];
 
 const TESTIMONIALS = [
@@ -335,7 +335,7 @@ function PromisesRow() {
    CATEGORY CARD — staggered + gold glow
 ══════════════════════════════════════ */
 function CatCard({ cat, index }: { cat: Category; index: number }) {
-  const imageSrc = cat.image || sweetImage(`${cat.name} ${cat.slug}`, 400);
+  const imageSrc = cat.image || categoryImage(cat.name, 400);
   return (
     <div className="animate-fade-up" style={{ animationDelay: `${index * 0.05}s` }}>
       <Link to={`/category/${cat.slug}`} className="sf-glow bg-white rounded-3xl group flex flex-col items-center gap-3.5 p-5 h-full" style={{ border: '1px solid var(--sf-line)' }}>
@@ -478,7 +478,7 @@ function GiftCTA() {
       </div>
       {/* right: festive sweets photo that bleeds to the edge */}
       <div className="relative min-h-[260px] overflow-hidden flex items-center justify-center">
-        <img src={WM('Motichoor_Laddu.jpg', 900)} alt="Assorted festive sweets" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={IMG.giftBox} alt="Assorted festive sweets" className="absolute inset-0 w-full h-full object-cover" />
         {/* crimson→ink wash for legibility of the mark */}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(155,14,37,0.82), rgba(26,8,8,0.72))' }} />
         <div className="absolute inset-0 indian-pattern opacity-20" />
@@ -504,7 +504,7 @@ function ContactSection() {
         {/* big address panel */}
         <a href="https://maps.google.com/?q=Vyas+Sweets+Goregaon+West+Mumbai" target="_blank" rel="noreferrer"
           className="lg:col-span-8 relative rounded-3xl overflow-hidden sf-band-dark sf-brackets sf-shadow-lg group p-10 md:p-14 flex flex-col justify-end min-h-[280px]">
-          <img src={WM('Bengali_sweets.jpg', 900)} alt="" aria-hidden="true"
+          <img src={IMG.counter} alt="" aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[900ms]" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(120deg, rgba(26,8,8,0.88) 30%, rgba(26,8,8,0.55))' }} />
           <div className="absolute inset-0 dot-grid-light opacity-20" />
