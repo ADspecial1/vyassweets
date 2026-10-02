@@ -804,3 +804,9 @@ export function VyasWideBanner({ bleed = false }: { bleed?: boolean } = {}) {
 //     </div>
 //   );
 // }
+
+// Banner1c + MobileRibbon back the (currently commented) VyasRibbonBanner
+// export above. Referenced here so tsc's noUnusedLocals stays satisfied without
+// deleting the ready-to-use banner variants.
+void Banner1c;
+void MobileRibbon;

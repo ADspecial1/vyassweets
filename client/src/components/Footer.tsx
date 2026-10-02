@@ -1,184 +1,84 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, Star, ShoppingBag, ArrowRight, Heart } from 'lucide-react';
+import { MapPin, Phone, Heart } from 'lucide-react';
 
-/* Storefront footer — "The Counter" redesign.
-   Sits on the signature bottle-green display-case surface. Logo SVG untouched. */
+/* Storefront footer — "Bright Colour" rebrand.
+   Near-black band, "Come say hi" headline, four colour info cards and a giant
+   four-colour VYAS wordmark. Historic logo mark kept untouched. */
+
+const INK = 'var(--sf-ink)';
+const PAPER = 'var(--sf-paper)';
+
+const FL = {
+  rose: '#F5338C', saffron: '#F6921E', pista: '#6DBE45', mango: '#FFC22E',
+};
+
+const CARDS: { h: string; body: React.ReactNode; colour: string }[] = [
+  { h: 'Shop', body: <>Station Road, Goregaon West,<br />Mumbai — 400 104</>, colour: FL.rose },
+  { h: 'Hours', body: <>Open 8:15 AM daily<br />Fresh batches every morning</>, colour: FL.saffron },
+  { h: 'Contact', body: <>+91 98693 13539<br />hello@vyassweets.in</>, colour: FL.pista },
+  { h: 'Follow', body: <>Instagram · Facebook<br />@vyassweets</>, colour: FL.mango },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-24 sf-body sf-band-dark">
+    <footer className="mt-16 sf-body sf-band-dark" style={{ borderTop: `2px solid ${INK}` }}>
+      <div className="relative max-w-[1320px] mx-auto px-6 py-16">
 
-      {/* Brass hairline top border (varak) */}
-      <div className="h-px" style={{ background: 'linear-gradient(90deg, transparent, var(--sf-crimson), var(--sf-gold), var(--sf-crimson), transparent)' }} />
-
-      <div className="relative">
-        <div className="absolute inset-0 dot-grid-light pointer-events-none opacity-20" />
-
-        <div className="relative max-w-7xl mx-auto px-4 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
-
-            {/* Brand column */}
-            <div className="md:col-span-1">
-              <div className="flex items-center gap-3 mb-5">
-                {/* Oval VYAS logo — footer version, mark untouched */}
-                <svg viewBox="0 0 120 78" width="72" height="47" xmlns="http://www.w3.org/2000/svg" aria-label="Vyas logo">
-                  <defs>
-                    <linearGradient id="ftr-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%"   stopColor="#F0CE6A" />
-                      <stop offset="45%"  stopColor="#D4AF37" />
-                      <stop offset="100%" stopColor="#B8962A" />
-                    </linearGradient>
-                  </defs>
-                  <ellipse cx="60" cy="39" rx="58" ry="37" fill="#C41230" />
-                  <ellipse cx="60" cy="39" rx="58" ry="37" fill="none" stroke="url(#ftr-gold)" strokeWidth="3.5" />
-                  <text x="60" y="22" textAnchor="middle" fill="#F0CE6A" fontFamily="Fraunces, Georgia, serif" fontSize="9" fontStyle="italic" letterSpacing="0.8">Since 1951</text>
-                  <text x="60" y="52" textAnchor="middle" fill="white" fontFamily="Fraunces, Georgia, serif" fontSize="30" fontWeight="900" letterSpacing="4">VYAS</text>
-                  <text x="102" y="29" textAnchor="middle" fill="#F0CE6A" fontFamily="Arial, sans-serif" fontSize="9">®</text>
-                </svg>
-                <div>
-                  <div className="sf-display font-bold text-white text-lg leading-none">
-                    Vyas Sweets
-                  </div>
-                  <div className="sf-tag mt-1.5" style={{ color: 'var(--sf-marigold)', letterSpacing: '0.12em' }}>
-                    &amp; Dryfruits · Mumbai
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(247,239,224,0.6)' }}>
-                Ghee-roasted mithai, farsan &amp; dryfruits — handmade fresh every
-                morning. Trusted by Mumbai families since 1951.
-              </p>
-
-              {/* Rating tickets */}
-              <div className="flex gap-2 flex-wrap">
-                {[
-                  { label: 'Delivery', value: '4.3' },
-                  { label: 'Dining',   value: '4.1' },
-                  { label: 'Reviews',  value: '1,172' },
-                ].map(({ label, value }) => (
-                  <div
-                    key={label}
-                    className="rounded-xl px-3 py-2 text-center"
-                    style={{ background: 'var(--sf-dark-2)', border: '1px solid var(--sf-dark-line)' }}
-                  >
-                    <div className="flex items-center gap-1 justify-center">
-                      {label !== 'Reviews' && <Star size={11} style={{ fill: 'var(--sf-marigold)', color: 'var(--sf-marigold)' }} />}
-                      <span className="sf-num text-white font-medium text-sm">{value}</span>
-                    </div>
-                    <p className="sf-tag mt-1" style={{ color: 'rgba(247,239,224,0.45)', letterSpacing: '0.08em' }}>{label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick links */}
-            <div>
-              <h4 className="sf-tag mb-5" style={{ color: 'var(--sf-gold)', letterSpacing: '0.16em' }}>
-                Quick Links
-              </h4>
-              <ul className="space-y-3 text-sm">
-                {[
-                  { to: '/',             label: 'Home' },
-                  { to: '/category/all', label: 'Shop All' },
-                  { to: '/cart',         label: 'My Cart' },
-                  { to: '/orders',       label: 'My Orders' },
-                ].map(({ to, label }) => (
-                  <li key={to}>
-                    <Link
-                      to={to}
-                      className="flex items-center gap-2 font-medium transition-colors group"
-                      style={{ color: 'rgba(247,239,224,0.62)' }}
-                    >
-                      <ArrowRight
-                        size={12}
-                        style={{ color: 'var(--sf-marigold)' }}
-                        className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all"
-                      />
-                      <span className="group-hover:text-white transition-colors">{label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* What we offer */}
-            <div>
-              <h4 className="sf-tag mb-5" style={{ color: 'var(--sf-gold)', letterSpacing: '0.16em' }}>
-                What We Offer
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  'Mithai', 'Namkeen', 'Gujarati', 'Maharashtrian',
-                  'Bengali', 'Halwa', 'Bakery', 'Dry Fruits',
-                  'Gift Boxes', 'Khakhra', 'Sugar-Free',
-                ].map((c) => (
-                  <span
-                    key={c}
-                    className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
-                    style={{ background: 'var(--sf-dark-2)', border: '1px solid var(--sf-dark-line)', color: 'rgba(247,239,224,0.78)' }}
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h4 className="sf-tag mb-5" style={{ color: 'var(--sf-gold)', letterSpacing: '0.16em' }}>
-                Visit Us
-              </h4>
-              <div className="space-y-4 text-sm">
-                <a href="tel:+919869313539" className="flex items-center gap-3 group">
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"
-                    style={{ background: 'var(--sf-crimson)' }}
-                  >
-                    <Phone size={14} className="text-white" />
-                  </div>
-                  <div>
-                    <p className="sf-num text-white font-medium group-hover:text-[var(--sf-marigold)] transition-colors">+91 98693 13539</p>
-                    <p className="sf-tag" style={{ color: 'rgba(247,239,224,0.4)', letterSpacing: '0.06em' }}>Tap to call</p>
-                  </div>
-                </a>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5" style={{ background: 'var(--sf-dark-2)', border: '1px solid var(--sf-dark-line)' }}>
-                    <MapPin size={14} style={{ color: 'var(--sf-marigold)' }} />
-                  </div>
-                  <p className="leading-relaxed" style={{ color: 'rgba(247,239,224,0.6)' }}>
-                    Station Road,<br />Goregaon West, Mumbai — 400 104
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--sf-dark-2)', border: '1px solid var(--sf-dark-line)' }}>
-                    <Clock size={14} style={{ color: 'var(--sf-gold-light)' }} />
-                  </div>
-                  <p style={{ color: 'rgba(247,239,224,0.6)' }}>Opens 8:15 AM daily</p>
-                </div>
-
-                <Link
-                  to="/category/all"
-                  className="sf-btn sf-btn-primary flex w-full py-3.5 text-sm mt-2"
-                >
-                  <ShoppingBag size={14} /> Order Now
-                </Link>
-              </div>
-            </div>
+        {/* Headline + actions */}
+        <div className="flex flex-wrap gap-8 justify-between items-end mb-12">
+          <h2 className="br-display m-0" style={{ fontSize: 'clamp(40px, 6vw, 86px)', color: PAPER, fontWeight: 800 }}>
+            Come say hi. <span className="br-em" style={{ color: 'var(--sf-gold)' }}>Taste first.</span>
+          </h2>
+          <div className="flex gap-3 flex-wrap">
+            <a href="https://wa.me/919869313539" target="_blank" rel="noreferrer"
+              className="sf-btn br-ink-border" style={{ minHeight: 52, padding: '0 24px', background: FL.pista, color: INK, fontWeight: 800 }}>
+              <Phone size={16} /> Order on WhatsApp
+            </a>
+            <a href="https://maps.google.com/?q=Vyas+Sweets+Goregaon+West+Mumbai" target="_blank" rel="noreferrer"
+              className="sf-btn" style={{ minHeight: 52, padding: '0 24px', border: `2px solid ${PAPER}`, color: PAPER, fontWeight: 800 }}>
+              <MapPin size={16} /> Get directions
+            </a>
           </div>
+        </div>
 
-          {/* Bottom bar */}
-          <div
-            className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs"
-            style={{ borderTop: '1px solid var(--sf-dark-line)', color: 'rgba(247,239,224,0.35)' }}
-          >
-            <p className="sf-tag" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>© {new Date().getFullYear()} Vyas Sweets and Dryfruits. All rights reserved.</p>
-            <p className="flex items-center gap-1.5">
-              Crafted with <Heart size={11} style={{ color: 'var(--sf-crimson)', fill: 'var(--sf-crimson)' }} /> in Mumbai, India
-            </p>
+        {/* Colour info cards */}
+        <div className="grid gap-4 mb-10" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          {CARDS.map(({ h, body, colour }) => (
+            <div key={h} className="br-ink-border" style={{ background: colour, borderRadius: 18, padding: '18px 20px' }}>
+              <div className="sf-tag" style={{ color: INK, letterSpacing: '0.1em', fontWeight: 700, opacity: 0.7 }}>{h}</div>
+              <div className="mt-1.5 font-bold" style={{ color: INK, lineHeight: 1.45, fontSize: 14.5 }}>{body}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Quick links row */}
+        <div className="flex flex-wrap gap-x-7 gap-y-2 mb-12">
+          {[
+            { to: '/', label: 'Home' },
+            { to: '/category/all', label: 'Shop All' },
+            { to: '/cart', label: 'My Cart' },
+            { to: '/orders', label: 'My Orders' },
+          ].map(({ to, label }) => (
+            <Link key={to} to={to} className="text-sm font-bold transition-colors hover:text-white" style={{ color: 'rgba(253,244,228,0.7)' }}>
+              {label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Bottom bar */}
+        <div
+          className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+          style={{ borderTop: `1px solid var(--sf-dark-line)`, color: 'rgba(253,244,228,0.5)' }}
+        >
+          <div className="flex items-center gap-3">
+            <img src="/vyas-logo.png" alt="Vyas Sweets & Dry Fruits" className="w-auto" style={{ height: 52 }} />
+            <span className="sf-tag hidden sm:inline" style={{ letterSpacing: '0.04em', textTransform: 'none' }}>
+              © {new Date().getFullYear()} Vyas Sweets &amp; Dryfruits
+            </span>
           </div>
+          <p className="flex items-center gap-1.5">
+            Crafted with <Heart size={11} style={{ color: FL.rose, fill: FL.rose }} /> in Mumbai, India
+          </p>
         </div>
       </div>
     </footer>

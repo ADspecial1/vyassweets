@@ -8,9 +8,12 @@ import { useAuthStore } from '../store/auth';
 import { useCartStore } from '../store/cart';
 import { logout } from '../api/auth';
 
-/* Storefront header — "The Counter" redesign.
-   Slim bottle-green ticket strip over a ghee-paper bar that turns to white
-   glass on scroll. Brand logo SVG is intentionally left untouched. */
+/* Storefront header — "Bright Colour" rebrand.
+   Cream bar, bold ink borders, the custom four-flavour Vyas mark, and a dark
+   "Bag" pill with a pink count badge. */
+
+const INK = 'var(--sf-ink)';
+const HOVER = 'hover:bg-[rgba(245,51,140,0.08)]';
 
 const TICKER_ITEMS = [
   { icon: <ShoppingBag size={11} />, text: 'Free delivery above ₹500' },
@@ -20,32 +23,6 @@ const TICKER_ITEMS = [
   { icon: <Phone    size={11} />, text: '+91 98693 13539' },
 ];
 
-function VyasLogo({ size = 72 }: { size?: number }) {
-  const h = Math.round(size * 0.65);
-  return (
-    <svg
-      viewBox="0 0 120 78"
-      width={size}
-      height={h}
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Vyas Sweets logo"
-    >
-      <defs>
-        <linearGradient id="hdr-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stopColor="#F0CE6A" />
-          <stop offset="45%"  stopColor="#D4AF37" />
-          <stop offset="100%" stopColor="#B8962A" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="39" rx="58" ry="37" fill="#C41230" />
-      <ellipse cx="60" cy="39" rx="58" ry="37" fill="none" stroke="url(#hdr-gold)" strokeWidth="3.5" />
-      <text x="60" y="22" textAnchor="middle" fill="#F0CE6A" fontFamily="Fraunces, Georgia, serif" fontSize="9" fontStyle="italic" letterSpacing="0.8">Since 1951</text>
-      <text x="60" y="52" textAnchor="middle" fill="white" fontFamily="Fraunces, Georgia, serif" fontSize="30" fontWeight="900" letterSpacing="4">VYAS</text>
-      <text x="102" y="29" textAnchor="middle" fill="#F0CE6A" fontFamily="Arial, sans-serif" fontSize="9">®</text>
-    </svg>
-  );
-}
-
 function TopTicker() {
   const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
   return (
@@ -54,14 +31,22 @@ function TopTicker() {
         {doubled.map((item, i) => (
           <span key={i} className="inline-flex items-center gap-2 mx-6">
             <span style={{ color: 'var(--sf-marigold)' }}>{item.icon}</span>
-            <span style={{ opacity: 0.85, textTransform: 'none', letterSpacing: '0.02em' }}>{item.text}</span>
-            <span className="mx-4" style={{ color: 'var(--sf-gold)' }}>◆</span>
+            <span style={{ opacity: 0.88, textTransform: 'none', letterSpacing: '0.02em' }}>{item.text}</span>
+            <span className="mx-4" style={{ color: 'var(--sf-fl-rose)' }}>✳</span>
           </span>
         ))}
       </div>
     </div>
   );
 }
+
+const NAV = [
+  { to: '/category/all', label: 'Shop' },
+  { to: '/#shop',        label: 'Shop by colour' },
+  { to: '/#watch',       label: 'Watch' },
+  { to: '/#spotlight',   label: 'Spotlight' },
+  { to: '/#box',         label: 'Gift boxes' },
+];
 
 export default function Header() {
   const { user, setUser } = useAuthStore();
@@ -93,77 +78,63 @@ export default function Header() {
     <header
       className="sticky top-0 z-50 transition-all duration-300 sf-body"
       style={{
-        background: scrolled ? 'rgba(250,246,239,0.86)' : 'var(--sf-paper)',
+        background: scrolled ? 'rgba(253,244,228,0.9)' : 'var(--sf-paper)',
         backdropFilter: scrolled ? 'blur(14px)' : undefined,
         WebkitBackdropFilter: scrolled ? 'blur(14px)' : undefined,
-        borderBottom: `1px solid ${scrolled ? 'var(--sf-line-2)' : 'var(--sf-line)'}`,
-        boxShadow: scrolled ? '0 8px 30px -20px rgba(36,26,21,0.5)' : undefined,
+        borderBottom: `2px solid ${INK}`,
       }}
     >
       <TopTicker />
 
       <div className="relative max-w-7xl mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
 
-        {/* Logo — mark left untouched */}
-        <Link to="/" className="flex items-center gap-3 shrink-0 group" onClick={() => setMenuOpen(false)}>
-          <div className="group-hover:scale-105 transition-transform duration-200 shrink-0">
-            <VyasLogo size={68} />
-          </div>
-          <div className="hidden sm:flex flex-col justify-center leading-none">
-            <div className="sf-display text-[20px] font-bold leading-none" style={{ color: 'var(--sf-ink)' }}>
-              Vyas Sweets
-            </div>
-            <div className="sf-tag mt-1.5 leading-none" style={{ color: 'var(--sf-crimson)', letterSpacing: '0.14em' }}>
-              Mithai · Farsan · Dryfruits
-            </div>
-          </div>
+        {/* Logo — official Vyas oval mark */}
+        <Link to="/" className="flex items-center shrink-0 group" onClick={() => setMenuOpen(false)}>
+          <img
+            src="/vyas-logo.png"
+            alt="Vyas Sweets & Dry Fruits — since 1951"
+            className="w-auto transition-transform duration-200 group-hover:-translate-y-0.5"
+            style={{ height: 60 }}
+          />
         </Link>
 
-        {/* Desktop nav — absolutely centered so it stays balanced regardless of
-            logo / action widths */}
+        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          {[
-            { to: '/',             label: 'Home' },
-            { to: '/category/all', label: 'Shop' },
-          ].map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              className="relative px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200"
-              style={{
-                color: isActive(to) ? 'var(--sf-crimson)' : 'var(--sf-ink-soft)',
-                background: isActive(to) ? 'rgba(194,18,48,0.07)' : 'transparent',
-              }}
-            >
-              {label}
-              {isActive(to) && (
-                <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-[3px] rounded-full" style={{ background: 'var(--sf-crimson)' }} />
-              )}
-            </Link>
-          ))}
+          {NAV.map(({ to, label }) => {
+            const active = isActive(to);
+            return to.startsWith('/#') ? (
+              <a key={to} href={to}
+                className={`relative px-3.5 py-2 rounded-full text-sm font-bold transition-colors ${HOVER}`}
+                style={{ color: 'var(--sf-ink-soft)' }}>
+                {label}
+              </a>
+            ) : (
+              <Link key={to} to={to}
+                className={`relative px-3.5 py-2 rounded-full text-sm font-bold transition-colors ${HOVER}`}
+                style={{ color: active ? 'var(--sf-fl-rose)' : 'var(--sf-ink-soft)' }}>
+                {label}
+                {active && <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-[3px] rounded-full" style={{ background: 'var(--sf-fl-rose)' }} />}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right actions */}
-        <div className="flex items-center gap-1.5">
-
-          {/* Cart */}
+        <div className="flex items-center gap-2">
+          {/* Bag pill */}
           <Link
             to="/cart"
-            className="relative flex items-center gap-2 px-3 py-2 rounded-full transition-colors group hover:bg-[rgba(194,18,48,0.06)]"
+            className="sf-btn sf-btn-dark relative"
+            style={{ minHeight: 42, padding: '0 14px 0 16px', fontSize: 14 }}
+            aria-label="Open cart"
           >
-            <div className="relative">
-              <ShoppingBag size={20} style={{ color: 'var(--sf-ink)' }} className="group-hover:text-[#C21230] transition-colors" />
-              {cartCount > 0 && (
-                <span
-                  className="sf-num absolute -top-1.5 -right-1.5 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-medium shadow-sm"
-                  style={{ background: 'var(--sf-crimson)' }}
-                >
-                  {cartCount > 9 ? '9+' : cartCount}
-                </span>
-              )}
-            </div>
-            <span className="hidden sm:inline text-sm font-semibold transition-colors" style={{ color: 'var(--sf-ink-soft)' }}>
-              Cart
+            <ShoppingBag size={16} />
+            <span className="hidden sm:inline">Bag</span>
+            <span
+              className="sf-num br-ink-border text-[11px] rounded-full min-w-[22px] h-[22px] flex items-center justify-center font-extrabold"
+              style={{ background: 'var(--sf-fl-rose)', color: INK }}
+            >
+              {cartCount > 9 ? '9+' : cartCount}
             </span>
           </Link>
 
@@ -172,59 +143,47 @@ export default function Header() {
             <div className="hidden md:block relative">
               <button
                 onClick={() => setDropOpen(!dropOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-full transition-colors hover:bg-[rgba(194,18,48,0.06)]"
+                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-full transition-colors ${HOVER}`}
               >
-                <div
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[11px] font-bold shadow-sm"
-                  style={{ background: 'var(--sf-crimson)' }}
-                >
+                <div className="br-ink-border w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: 'var(--sf-gold)', color: INK }}>
                   {user.name.charAt(0).toUpperCase()}
                 </div>
-                <span className="text-sm font-semibold" style={{ color: 'var(--sf-ink)' }}>{user.name.split(' ')[0]}</span>
+                <span className="text-sm font-bold" style={{ color: INK }}>{user.name.split(' ')[0]}</span>
                 <ChevronDown size={13} style={{ color: 'var(--sf-ink-soft)' }} className={`transition-transform duration-200 ${dropOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {dropOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setDropOpen(false)} />
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-white rounded-2xl shadow-2xl py-2 z-20 overflow-hidden animate-scale-in" style={{ border: '1px solid var(--sf-line)' }}>
-                    <div className="px-4 py-3" style={{ borderBottom: '1px solid var(--sf-line)' }}>
-                      <p className="text-sm font-bold" style={{ color: 'var(--sf-ink)' }}>{user.name}</p>
+                  <div className="br-card absolute right-0 top-[calc(100%+8px)] w-52 py-2 z-20 overflow-hidden animate-scale-in">
+                    <div className="px-4 py-3" style={{ borderBottom: `2px solid ${INK}` }}>
+                      <p className="text-sm font-bold" style={{ color: INK }}>{user.name}</p>
                       <p className="text-xs truncate" style={{ color: 'var(--sf-ink-soft)' }}>{user.email}</p>
                     </div>
                     {user.role === 'admin' && (
-                      <Link to="/admin" onClick={() => setDropOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-medium hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink-soft)' }}>
+                      <Link to="/admin" onClick={() => setDropOpen(false)} className={`flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-semibold ${HOVER}`} style={{ color: 'var(--sf-ink-soft)' }}>
                         <LayoutDashboard size={14} /> Admin Panel
                       </Link>
                     )}
-                    <Link to="/profile" onClick={() => setDropOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-medium hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink-soft)' }}>
+                    <Link to="/profile" onClick={() => setDropOpen(false)} className={`flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-semibold ${HOVER}`} style={{ color: 'var(--sf-ink-soft)' }}>
                       <User size={14} /> My Profile
                     </Link>
-                    <Link to="/orders" onClick={() => setDropOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-medium hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink-soft)' }}>
+                    <Link to="/orders" onClick={() => setDropOpen(false)} className={`flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors font-semibold ${HOVER}`} style={{ color: 'var(--sf-ink-soft)' }}>
                       <Package size={14} /> My Orders
                     </Link>
-                    <div className="mt-1 pt-1" style={{ borderTop: '1px solid var(--sf-line)' }}>
-                      <button onClick={handleLogout} className="flex items-center gap-2.5 px-4 py-2.5 text-sm w-full transition-colors font-medium hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-crimson)' }}>
-                        <LogOut size={14} /> Sign Out
-                      </button>
-                    </div>
+                    <button onClick={handleLogout} className={`flex items-center gap-2.5 px-4 py-2.5 text-sm w-full transition-colors font-semibold ${HOVER}`} style={{ color: 'var(--sf-fl-rose)', borderTop: `2px solid ${INK}`, marginTop: 4 }}>
+                      <LogOut size={14} /> Sign Out
+                    </button>
                   </div>
                 </>
               )}
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-2">
-              <Link
-                to="/login"
-                className="text-sm font-semibold px-4 py-2 rounded-full transition-colors hover:bg-[rgba(194,18,48,0.06)]"
-                style={{ color: 'var(--sf-ink-soft)' }}
-              >
+              <Link to="/login" className={`text-sm font-bold px-3.5 py-2 rounded-full transition-colors ${HOVER}`} style={{ color: 'var(--sf-ink-soft)' }}>
                 Login
               </Link>
-              <Link
-                to="/register"
-                className="sf-btn sf-btn-primary text-sm px-5 py-2.5"
-              >
+              <Link to="/register" className="sf-btn sf-btn-primary text-sm" style={{ minHeight: 42, padding: '0 18px' }}>
                 Register
               </Link>
             </div>
@@ -232,83 +191,62 @@ export default function Header() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2.5 rounded-full transition-colors hover:bg-[rgba(194,18,48,0.06)]"
+            className={`md:hidden br-ink-border p-2 rounded-full transition-colors ${HOVER}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            style={{ background: '#fff' }}
           >
-            {menuOpen
-              ? <X    size={21} style={{ color: 'var(--sf-ink)' }} />
-              : <Menu size={21} style={{ color: 'var(--sf-ink)' }} />}
+            {menuOpen ? <X size={20} style={{ color: INK }} /> : <Menu size={20} style={{ color: INK }} />}
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden px-4 py-4 space-y-1 animate-fade-up" style={{ background: 'var(--sf-paper)', borderTop: '1px solid var(--sf-line)' }}>
-          {[
-            { to: '/',             label: 'Home' },
-            { to: '/category/all', label: 'Shop All' },
-          ].map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              onClick={() => setMenuOpen(false)}
-              className="block px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
-              style={{
-                background: isActive(to) ? 'rgba(194,18,48,0.07)' : 'transparent',
-                color: isActive(to) ? 'var(--sf-crimson)' : 'var(--sf-ink)',
-              }}
-            >
+        <div className="md:hidden px-4 py-4 space-y-1 animate-fade-up" style={{ background: 'var(--sf-paper)', borderTop: `2px solid ${INK}` }}>
+          {NAV.map(({ to, label }) => to.startsWith('/#') ? (
+            <a key={to} href={to} onClick={() => setMenuOpen(false)}
+              className="block px-4 py-3 rounded-xl text-sm font-bold" style={{ color: INK }}>
+              {label}
+            </a>
+          ) : (
+            <Link key={to} to={to} onClick={() => setMenuOpen(false)}
+              className="block px-4 py-3 rounded-xl text-sm font-bold"
+              style={{ background: isActive(to) ? 'rgba(245,51,140,0.1)' : 'transparent', color: isActive(to) ? 'var(--sf-fl-rose)' : INK }}>
               {label}
             </Link>
           ))}
-          <div className="pt-3 mt-3" style={{ borderTop: '1px solid var(--sf-line)' }}>
+          <div className="pt-3 mt-3" style={{ borderTop: `2px solid ${INK}` }}>
             {user ? (
               <>
                 <div className="flex items-center gap-3 px-4 py-2 mb-1">
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-sm"
-                    style={{ background: 'var(--sf-crimson)' }}
-                  >
+                  <div className="br-ink-border w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold" style={{ background: 'var(--sf-gold)', color: INK }}>
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--sf-ink)' }}>{user.name}</p>
+                    <p className="text-sm font-bold" style={{ color: INK }}>{user.name}</p>
                     <p className="text-xs" style={{ color: 'var(--sf-ink-soft)' }}>{user.email}</p>
                   </div>
                 </div>
                 {user.role === 'admin' && (
-                  <Link to="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink)' }}>
+                  <Link to="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold" style={{ color: INK }}>
                     <LayoutDashboard size={14} /> Admin Panel
                   </Link>
                 )}
-                <Link to="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink)' }}>
+                <Link to="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold" style={{ color: INK }}>
                   <User size={14} /> My Profile
                 </Link>
-                <Link to="/orders" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-ink)' }}>
+                <Link to="/orders" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold" style={{ color: INK }}>
                   <Package size={14} /> My Orders
                 </Link>
-                <button onClick={handleLogout} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold w-full mt-1 hover:bg-[rgba(194,18,48,0.06)]" style={{ color: 'var(--sf-crimson)' }}>
+                <button onClick={handleLogout} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold w-full mt-1" style={{ color: 'var(--sf-fl-rose)' }}>
                   <LogOut size={14} /> Sign Out
                 </button>
               </>
             ) : (
-              <div className="flex gap-3 px-4">
-                <Link
-                  to="/login"
-                  onClick={() => setMenuOpen(false)}
-                  className="sf-btn sf-btn-ghost flex-1 py-3 text-sm"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMenuOpen(false)}
-                  className="sf-btn sf-btn-primary flex-1 py-3 text-sm"
-                >
-                  Register
-                </Link>
+              <div className="flex gap-3 px-1 pt-1">
+                <Link to="/login" onClick={() => setMenuOpen(false)} className="sf-btn sf-btn-ghost flex-1 py-3 text-sm">Login</Link>
+                <Link to="/register" onClick={() => setMenuOpen(false)} className="sf-btn sf-btn-primary flex-1 py-3 text-sm">Register</Link>
               </div>
             )}
           </div>

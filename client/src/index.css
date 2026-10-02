@@ -9,34 +9,43 @@
 
 @layer base {
   :root {
-    /* ── VYAS brand palette — locked to the shop logo ── */
-    --crimson:        #C41230;
-    --crimson-dark:   #9B0E25;
-    --crimson-deep:   #7E0A1D;
-    --cream:          #FBF4E9;   /* warm mithai-paper ivory */
-    --cream-dark:     #F5E7D0;
-    --gold:           #D4AF37;
-    --gold-dark:      #B8962A;
-    --gold-light:     #F0CE6A;
-    --dark:           #1A0808;
-    --dark-light:     #5C1818;
+    /* ══ VYAS — "BRIGHT COLOUR" palette (client-approved rebrand) ══
+       A playful four-flavour system on warm cream, with near-black ink for
+       type/borders. The primary action hue is rose-pink; gold → mango.
+       The historic crimson logo mark is kept untouched (used as-is in SVG). */
+    --crimson:        #F5338C;   /* rose-pink — primary action */
+    --crimson-dark:   #E01C76;
+    --crimson-deep:   #C70E62;
+    --cream:          #FDF4E4;   /* bright mithai-paper cream */
+    --cream-dark:     #F6E7CE;
+    --gold:           #FFC22E;   /* mango / kesar yellow */
+    --gold-dark:      #F0A91E;
+    --gold-light:     #FFD866;
+    --dark:           #1A1410;   /* near-black warm ink */
+    --dark-light:     #3A2C22;
 
-    /* ── the one disciplined accent: pistachio (barfi garnish / veg dot) ── */
-    --pista:          #3E6B4F;
-    --pista-soft:     #5C8A6C;
+    /* ── four flavour-colours (see lib/flavour.ts) ── */
+    --fl-rose:        #F5338C;  --fl-rose-tint:    #FBD9E7;
+    --fl-saffron:     #F6921E;  --fl-saffron-tint: #FBE3C6;
+    --fl-pista:       #6DBE45;  --fl-pista-tint:   #DCEFC6;
+    --fl-mango:       #FFC22E;  --fl-mango-tint:   #FBEEB6;
 
-    /* Legacy aliases kept for backward compat */
-    --saffron:        #C41230;
-    --saffron-dark:   #9B0E25;
-    --ivory:          #FBF4E9;
-    --ivory-dark:     #F5E7D0;
-    --pistachio:      #D4AF37;
-    --pistachio-dark: #B8962A;
-    --rose:           #F0CE6A;
-    --rose-dark:      #D4AF37;
-    --cocoa:          #1A0808;
-    --cocoa-light:    #5C1818;
-    --gold-warm:      #D4AF37;
+    /* ── disciplined green accent (veg dot / "added" state) ── */
+    --pista:          #4E9A2E;
+    --pista-soft:     #6DBE45;
+
+    /* Legacy aliases kept for backward compat (now bright) */
+    --saffron:        #F6921E;
+    --saffron-dark:   #F0A91E;
+    --ivory:          #FDF4E4;
+    --ivory-dark:     #F6E7CE;
+    --pistachio:      #6DBE45;
+    --pistachio-dark: #4E9A2E;
+    --rose:           #F5338C;
+    --rose-dark:      #E01C76;
+    --cocoa:          #1A1410;
+    --cocoa-light:    #3A2C22;
+    --gold-warm:      #FFC22E;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,8 +54,8 @@
 
   body {
     font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: #FBF4E9;
-    color: #1A0808;
+    background-color: #FDF4E4;
+    color: #1A1410;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'ss01' on;
@@ -165,28 +174,28 @@
 
 /* Static brass gradient — no infinite shimmer (that reads AI-generated) */
 .gold-text {
-  background: linear-gradient(100deg, #B8962A 0%, #F0CE6A 45%, #D4AF37 100%);
+  background: linear-gradient(100deg, #F0A91E 0%, #FFD866 45%, #FFC22E 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .crimson-text {
-  background: linear-gradient(135deg, #C41230, #9B0E25);
+  background: linear-gradient(135deg, #F5338C, #E01C76);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .saffron-text {
-  background: linear-gradient(135deg, #C41230, #9B0E25);
+  background: linear-gradient(135deg, #F6921E, #F0A91E);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .pistachio-text {
-  background: linear-gradient(135deg, #D4AF37, #B8962A);
+  background: linear-gradient(135deg, #6DBE45, #4E9A2E);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -456,8 +465,8 @@
 ══════════════════════════════════════ */
 
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #FBF4E9; }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #C41230, #9B0E25); border-radius: 999px; }
+::-webkit-scrollbar-track { background: #FDF4E4; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #F5338C, #FFC22E); border-radius: 999px; }
 
 /* ══════════════════════════════════════
    FOCUS — visible keyboard ring (quality floor)
@@ -717,26 +726,33 @@
 ══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --sf-paper:        #FBF4E9;   /* brand cream canvas */
-  --sf-paper-2:      #F5E7D0;   /* recessed cream (wells, ticket edge) */
-  --sf-ink:          #1A0808;   /* brand cocoa text */
-  --sf-ink-soft:     #5C1818;   /* muted cocoa */
-  --sf-crimson:      #C41230;   /* brand anchor + primary action */
-  --sf-crimson-dk:   #9B0E25;
-  --sf-crimson-deep: #7E0A1D;
-  --sf-gold:         #D4AF37;   /* brand gold */
-  --sf-gold-dk:      #B8962A;
-  --sf-gold-light:   #F0CE6A;
-  --sf-marigold:     #D4AF37;   /* alias → brand gold (legacy refs) */
-  --sf-dark:         #1A0808;   /* signature dark display-case band */
-  --sf-dark-2:       #2A1210;   /* raised surface on the dark band */
-  --sf-dark-line:    rgba(247,239,224,0.12);
-  --sf-cream:        #F7EFE0;   /* type/detail on dark */
-  --sf-pista:        #3E6B4F;   /* the one disciplined green accent (veg-dot / added) */
-  --sf-pista-dk:     #2E5540;
-  --sf-pista-tint:   rgba(62,107,79,0.12);
-  --sf-line:         rgba(196,18,48,0.12);
-  --sf-line-2:       rgba(196,18,48,0.20);
+  --sf-paper:        #FDF4E4;   /* bright cream canvas */
+  --sf-paper-2:      #F6E7CE;   /* recessed cream (wells, ticket edge) */
+  --sf-ink:          #1A1410;   /* near-black warm ink — text & borders */
+  --sf-ink-soft:     #6B5A4C;   /* muted ink */
+  --sf-crimson:      #F5338C;   /* rose-pink — primary action */
+  --sf-crimson-dk:   #E01C76;
+  --sf-crimson-deep: #C70E62;
+  --sf-gold:         #FFC22E;   /* mango / kesar yellow */
+  --sf-gold-dk:      #F0A91E;
+  --sf-gold-light:   #FFD866;
+  --sf-marigold:     #FFC22E;   /* alias → mango (legacy refs) */
+  --sf-dark:         #231913;   /* signature dark footer / band */
+  --sf-dark-2:       #332519;   /* raised surface on the dark band */
+  --sf-dark-line:    rgba(253,244,228,0.14);
+  --sf-cream:        #FDF4E4;   /* type/detail on dark */
+  --sf-pista:        #4E9A2E;   /* green accent (veg-dot / added) */
+  --sf-pista-dk:     #3C7A22;
+  --sf-pista-tint:   rgba(109,190,69,0.18);
+
+  /* four flavour-colours + pastel tints */
+  --sf-fl-rose:    #F5338C; --sf-fl-rose-tint:    #FBD9E7;
+  --sf-fl-saffron: #F6921E; --sf-fl-saffron-tint: #FBE3C6;
+  --sf-fl-pista:   #6DBE45; --sf-fl-pista-tint:   #DCEFC6;
+  --sf-fl-mango:   #FFC22E; --sf-fl-mango-tint:   #FBEEB6;
+
+  --sf-line:         rgba(26,20,16,0.14);   /* ink hairline */
+  --sf-line-2:       rgba(26,20,16,0.85);   /* bold ink border */
 }
 
 /* ── Typeface roles ── */
@@ -791,26 +807,26 @@
 /* ── Surfaces / bands ── */
 .sf-band-dark {
   background:
-    radial-gradient(120% 120% at 85% -10%, rgba(196,18,48,0.20) 0%, transparent 55%),
-    radial-gradient(90% 90% at 0% 110%, rgba(212,175,55,0.12) 0%, transparent 55%),
+    radial-gradient(120% 120% at 85% -10%, rgba(245,51,140,0.22) 0%, transparent 55%),
+    radial-gradient(90% 90% at 0% 110%, rgba(255,194,46,0.14) 0%, transparent 55%),
     var(--sf-dark);
   color: var(--sf-cream);
 }
+/* Bright card: crisp white panel ringed by a bold ink border. */
 .sf-card {
   background: #fff;
-  border: 1px solid var(--sf-line);
-  border-radius: 1.25rem;
+  border: 2px solid var(--sf-ink);
+  border-radius: 1.5rem;
 }
 
-/* soft, disciplined card hover (replaces ubiquitous 3D tilt off the hero) */
+/* soft, disciplined card hover */
 .sf-hover {
-  transition: transform 0.34s cubic-bezier(0.22,1,0.36,1), box-shadow 0.34s ease, border-color 0.2s ease;
+  transition: transform 0.34s cubic-bezier(0.22,1,0.36,1), box-shadow 0.34s ease;
   will-change: transform;
 }
 .sf-hover:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 44px -22px rgba(26,8,8,0.34);
-  border-color: rgba(196,18,48,0.28);
+  box-shadow: 0 16px 0 -8px rgba(26,20,16,0.12), 0 24px 44px -24px rgba(26,20,16,0.40);
 }
 
 /* pill buttons */
@@ -822,10 +838,12 @@
   transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 .sf-btn:active { transform: scale(0.97); }
-.sf-btn-primary { background: var(--sf-crimson); color: #fff; }
-.sf-btn-primary:hover { background: var(--sf-crimson-dk); transform: translateY(-2px); box-shadow: 0 12px 26px -12px rgba(196,18,48,0.6); }
-.sf-btn-ghost { background: transparent; color: var(--sf-ink); border: 1.5px solid var(--sf-line-2); }
-.sf-btn-ghost:hover { border-color: var(--sf-crimson); color: var(--sf-crimson); }
+.sf-btn-primary { background: var(--sf-crimson); color: #fff; border: 2px solid var(--sf-ink); }
+.sf-btn-primary:hover { background: var(--sf-crimson-dk); transform: translateY(-2px); box-shadow: 0 10px 0 -4px rgba(26,20,16,0.18); }
+.sf-btn-dark { background: var(--sf-ink); color: #fff; border: 2px solid var(--sf-ink); }
+.sf-btn-dark:hover { transform: translateY(-2px); box-shadow: 0 10px 0 -4px rgba(245,51,140,0.5); }
+.sf-btn-ghost { background: #fff; color: var(--sf-ink); border: 2px solid var(--sf-ink); }
+.sf-btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 10px 0 -4px rgba(26,20,16,0.18); }
 
 /* ── Hero: orchestrated load sequence (opacity/transform only) ── */
 @keyframes sf-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
@@ -939,8 +957,114 @@
   user-select: none;
 }
 
+/* ── "The Counter" homepage — slider progress bar + ken-burns ── */
+@keyframes sf-fillbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sf-barfill { transform-origin: left; animation: sf-fillbar linear both; }
+@keyframes sf-kenburns-in { from { transform: scale(1.08); } to { transform: scale(1); } }
+.sf-kb { animation: sf-kenburns-in 7s ease-out both; }
+@keyframes sf-pop-in { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sf-pop { animation: sf-pop-in 0.35s cubic-bezier(0.2,1.4,0.4,1) both; }
+/* hidden-scrollbar horizontal track for the mithai counter */
+.sf-track { scrollbar-width: none; -ms-overflow-style: none; }
+.sf-track::-webkit-scrollbar { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .sf-wipe { clip-path: none !important; animation: none !important; }
   .sf-glow { transition: none !important; }
   .sf-brackets-hover::before, .sf-brackets-hover::after { opacity: 0.9 !important; transform: none !important; }
+  .sf-barfill, .sf-kb, .sf-pop { animation: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   "BRIGHT COLOUR" KIT  (client-approved rebrand)
+   Heavy grotesque display + italic-serif accents, bold ink borders, a
+   four-flavour colour system and skewed brand ribbons. Namespaced `br-`.
+══════════════════════════════════════════════════════════════════════ */
+
+/* Display face: Bricolage Grotesque — warm, editorial grotesque used at heavy
+   weights. Serif italic accent = Fraunces (the one elegant moment). */
+.br-display {
+  font-family: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+}
+.br-em {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Flavour colour helpers — `br-bg-*` solid, `br-tint-*` pastel well,
+   `br-text-*` solid text, `br-ring-*` 2px ink border already via br-card. */
+.br-bg-rose    { background: var(--sf-fl-rose); }
+.br-bg-saffron { background: var(--sf-fl-saffron); }
+.br-bg-pista   { background: var(--sf-fl-pista); }
+.br-bg-mango   { background: var(--sf-fl-mango); }
+.br-tint-rose    { background: var(--sf-fl-rose-tint); }
+.br-tint-saffron { background: var(--sf-fl-saffron-tint); }
+.br-tint-pista   { background: var(--sf-fl-pista-tint); }
+.br-tint-mango   { background: var(--sf-fl-mango-tint); }
+
+/* Bold ink border + crisp radius — the signature card/chip frame. */
+.br-card {
+  background: #fff;
+  border: 2px solid var(--sf-ink);
+  border-radius: 1.5rem;
+}
+.br-ink-border { border: 2px solid var(--sf-ink); }
+
+/* Offset "sticker" shadow — a solid ink drop used on hero CTAs & gift box. */
+.br-offset { box-shadow: 4px 4px 0 0 var(--sf-ink); }
+.br-offset-pink { box-shadow: 4px 4px 0 0 var(--sf-fl-rose); }
+
+/* Pill chip (ingredient tags, filters). */
+.br-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 700; font-size: 0.8125rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 2px solid var(--sf-ink);
+  background: #fff; color: var(--sf-ink);
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.br-chip:hover { transform: translateY(-1px); }
+.br-chip-on { background: var(--sf-ink); color: #fff; }
+
+/* Colour dot (used in pills + the four-dot logo accent). */
+.br-dot { width: 0.7rem; height: 0.7rem; border-radius: 999px; border: 1.5px solid var(--sf-ink); display: inline-block; }
+
+/* Skewed brand ribbon — the rotated marquee bands. */
+.br-ribbon {
+  position: relative;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--sf-ink);
+  border-bottom: 2px solid var(--sf-ink);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.br-ribbon-skew-a { transform: rotate(-2.2deg); }
+.br-ribbon-skew-b { transform: rotate(1.8deg); }
+.br-ribbon-text {
+  font-family: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 700; letter-spacing: 0.01em;
+  display: inline-flex; align-items: center;
+  will-change: transform;
+}
+
+/* Giant colourful wordmark letters (footer). */
+.br-wordmark {
+  font-family: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 800; line-height: 0.82; letter-spacing: -0.03em;
+}
+
+/* Gentle idle wobble for the hero colour swatches. */
+@keyframes br-wobble { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+.br-wobble { animation: br-wobble 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .br-wobble { animation: none !important; }
 }
