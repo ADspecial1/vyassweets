@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "echo \"No tests yet\"",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "verify:admin": "tsx src/scripts/verifyAdmin.ts",
     "seed:menu": "tsx src/scripts/seedMenu.ts",
     "seed:missing": "tsx src/scripts/addMissingProducts.ts"
   },

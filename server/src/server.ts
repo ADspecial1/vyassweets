@@ -10,6 +10,7 @@ import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { logger } from './lib/logger.js';
+import { ensureAdmin } from './lib/ensureAdmin.js';
 import authRouter from './routes/auth.js';
 import adminCategoriesRouter from './routes/admin/categories.js';
 import adminProductsRouter from './routes/admin/products.js';
@@ -94,6 +95,9 @@ app.use(errorMiddleware);
 async function start() {
   await mongoose.connect(env.MONGO_URI);
   logger.info('MongoDB connected');
+  // Self-heal the admin on the DB we actually connected to (prevents the
+  // working-local / 403-on-prod admin login caused by an unseeded prod DB).
+  await ensureAdmin();
   app.listen(env.PORT, () => {
     logger.info(`Server running on port ${env.PORT}`);
   });

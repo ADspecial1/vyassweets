@@ -77,7 +77,7 @@ export default function CinematicHero() {
 
             <p className="sf-lead max-w-md mx-auto lg:mx-0" style={{ color: 'var(--sf-ink-soft)' }}>
               Ghee-roasted sweets, farsan &amp; dryfruits — handmade fresh every
-              morning on Station Road, Goregaon West.
+              morning. Now at two shops: Goregaon West &amp; Goregaon East.
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3">

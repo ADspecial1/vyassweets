@@ -18,7 +18,7 @@ const HOVER = 'hover:bg-[rgba(245,51,140,0.08)]';
 const TICKER_ITEMS = [
   { icon: <ShoppingBag size={11} />, text: 'Free delivery above ₹500' },
   { icon: <Star     size={11} />, text: '4.3 · 1,172+ delivery reviews' },
-  { icon: <MapPin   size={11} />, text: 'Station Road, Goregaon West' },
+  { icon: <MapPin   size={11} />, text: 'Two shops · Goregaon West & Goregaon East' },
   { icon: <Clock    size={11} />, text: 'Open 8:15 AM daily' },
   { icon: <Phone    size={11} />, text: '+91 98693 13539' },
 ];

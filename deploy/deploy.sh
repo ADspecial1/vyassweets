@@ -43,6 +43,11 @@ if [ -f /etc/sweets-app/.env ]; then
 fi
 node dist/scripts/seedAdmin.js
 
+echo "--- Verifying an admin exists (fail loudly if not) ---"
+# A deploy that leaves the prod DB with zero admins means a 403 on admin-login.
+# Abort here so it's obvious at deploy time, not discovered by a user.
+node dist/scripts/verifyAdmin.js
+
 echo "--- Restarting server ---"
 if pm2 list | grep -q "$PM2_APP"; then
   pm2 restart "$PM2_APP" --update-env

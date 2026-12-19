@@ -1,21 +1,23 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Heart } from 'lucide-react';
+import { STORES, CONTACT } from '../lib/stores';
 
 /* Storefront footer — "Bright Colour" rebrand.
-   Near-black band, "Come say hi" headline, four colour info cards and a giant
-   four-colour VYAS wordmark. Historic logo mark kept untouched. */
+   Near-black band, "Come say hi" headline, colour info cards (one per shop) and
+   a giant four-colour VYAS wordmark. Historic logo mark kept untouched. */
 
 const INK = 'var(--sf-ink)';
 const PAPER = 'var(--sf-paper)';
 
 const FL = {
-  rose: '#F5338C', saffron: '#F6921E', pista: '#6DBE45', mango: '#FFC22E',
+  rose: '#F5338C', saffron: '#F6921E', pista: '#6DBE45', mango: '#FFC22E', crimson: '#C41230',
 };
 
-const CARDS: { h: string; body: React.ReactNode; colour: string }[] = [
-  { h: 'Shop', body: <>Station Road, Goregaon West,<br />Mumbai — 400 104</>, colour: FL.rose },
+// One shop card per branch (distinct colour), then shared Hours / Contact / Follow.
+const SHOP_COLOURS = [FL.rose, FL.crimson];
+const INFO_CARDS: { h: string; body: React.ReactNode; colour: string }[] = [
   { h: 'Hours', body: <>Open 8:15 AM daily<br />Fresh batches every morning</>, colour: FL.saffron },
-  { h: 'Contact', body: <>+91 98693 13539<br />hello@vyassweets.in</>, colour: FL.pista },
+  { h: 'Contact', body: <>{CONTACT.phone}<br />{CONTACT.email}</>, colour: FL.pista },
   { h: 'Follow', body: <>Instagram · Facebook<br />@vyassweets</>, colour: FL.mango },
 ];
 
@@ -30,20 +32,38 @@ export default function Footer() {
             Come say hi. <span className="br-em" style={{ color: 'var(--sf-gold)' }}>Taste first.</span>
           </h2>
           <div className="flex gap-3 flex-wrap">
-            <a href="https://wa.me/919869313539" target="_blank" rel="noreferrer"
+            <a href={CONTACT.whatsappUrl} target="_blank" rel="noreferrer"
               className="sf-btn br-ink-border" style={{ minHeight: 52, padding: '0 24px', background: FL.pista, color: INK, fontWeight: 800 }}>
               <Phone size={16} /> Order on WhatsApp
             </a>
-            <a href="https://maps.google.com/?q=Vyas+Sweets+Goregaon+West+Mumbai" target="_blank" rel="noreferrer"
+            <a href="https://maps.google.com/?q=Vyas+Sweets+Goregaon+Mumbai" target="_blank" rel="noreferrer"
               className="sf-btn" style={{ minHeight: 52, padding: '0 24px', border: `2px solid ${PAPER}`, color: PAPER, fontWeight: 800 }}>
-              <MapPin size={16} /> Get directions
+              <MapPin size={16} /> Find a shop
             </a>
           </div>
         </div>
 
-        {/* Colour info cards */}
+        {/* Colour info cards — a card per shop, then shared info */}
         <div className="grid gap-4 mb-10" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-          {CARDS.map(({ h, body, colour }) => (
+          {STORES.map((store, i) => (
+            <a
+              key={store.id}
+              href={store.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="br-ink-border block transition-transform hover:-translate-y-0.5"
+              style={{ background: SHOP_COLOURS[i % SHOP_COLOURS.length], borderRadius: 18, padding: '18px 20px' }}
+            >
+              <div className="sf-tag flex items-center gap-1.5" style={{ color: INK, letterSpacing: '0.1em', fontWeight: 700, opacity: 0.7 }}>
+                <MapPin size={11} /> Shop · {store.name}
+              </div>
+              <div className="mt-1.5 font-bold" style={{ color: INK, lineHeight: 1.45, fontSize: 14.5 }}>
+                {store.lines.map((line) => <span key={line}>{line}<br /></span>)}
+                Mumbai — {store.pincode}
+              </div>
+            </a>
+          ))}
+          {INFO_CARDS.map(({ h, body, colour }) => (
             <div key={h} className="br-ink-border" style={{ background: colour, borderRadius: 18, padding: '18px 20px' }}>
               <div className="sf-tag" style={{ color: INK, letterSpacing: '0.1em', fontWeight: 700, opacity: 0.7 }}>{h}</div>
               <div className="mt-1.5 font-bold" style={{ color: INK, lineHeight: 1.45, fontSize: 14.5 }}>{body}</div>
