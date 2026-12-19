@@ -8,7 +8,7 @@
 #     -> appends this box's public IP to CLIENT_ORIGIN, builds, seeds admin,
 #        starts PM2 (with reboot persistence), configures Nginx (HTTP).
 #   HTTPS: after DNS points at this box, run:
-#     sudo certbot --nginx -d vyassweets.duckdns.org
+#     sudo certbot --nginx -d vyassweets.com -d www.vyassweets.com --redirect
 #
 # Idempotent: safe to re-run.
 
@@ -17,7 +17,7 @@ set -euo pipefail
 REPO="https://github.com/ADspecial1/vyassweets.git"
 APP_DIR="/home/ubuntu/sweets-app"
 ENV_FILE="/etc/sweets-app/.env"
-DOMAIN="vyassweets.duckdns.org"
+DOMAIN="vyassweets.com"
 
 echo "=== [1/6] Swap (prevents OOM during builds) ==="
 if ! swapon --show | grep -q /swapfile; then
@@ -73,7 +73,7 @@ if [ ! -d "/etc/letsencrypt/live/$DOMAIN" ]; then
   sudo tee /etc/nginx/sites-available/vyassweets >/dev/null <<NGINX
 server {
     listen 80 default_server;
-    server_name $DOMAIN $PUBLIC_IP _;
+    server_name $DOMAIN www.$DOMAIN $PUBLIC_IP _;
 
     root $APP_DIR/client/dist;
     index index.html;
@@ -112,5 +112,5 @@ echo ""
 echo "=== DONE ==="
 echo "Site:   http://$PUBLIC_IP"
 echo "Health: $(curl -fsS http://127.0.0.1:5000/api/health || echo FAILED)"
-echo "Next:   point $DOMAIN at $PUBLIC_IP on duckdns.org, then:"
-echo "        sudo certbot --nginx -d $DOMAIN --redirect"
+echo "Next:   DNS A records  @ and www  ->  $PUBLIC_IP  (at your domain registrar), then:"
+echo "        sudo certbot --nginx -d $DOMAIN -d www.$DOMAIN --redirect"
