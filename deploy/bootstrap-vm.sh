@@ -19,7 +19,10 @@
 
 set -euo pipefail
 
-REPO="https://github.com/ADspecial1/vyassweets.git"
+# Repo is private: the VM pulls with a read-only GitHub deploy key at
+# ~/.ssh/github_deploy (see docs/deploy-azure.md). Copy this script to the VM
+# with scp; raw.githubusercontent.com URLs don't work for private repos.
+REPO="${REPO:-git@github.com:ADspecial1/vyassweets.git}"
 APP_USER="$(id -un)"
 APP_HOME="$HOME"
 APP_DIR="$APP_HOME/sweets-app"

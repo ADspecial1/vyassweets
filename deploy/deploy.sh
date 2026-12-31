@@ -12,12 +12,26 @@ HEALTH_URL="http://127.0.0.1:5000/api/health"
 cd "$APP_DIR"
 mkdir -p "$HOME/logs"
 
+# npm ci only when the lockfile changed (or node_modules is missing). Saves
+# most of the deploy time on code-only pushes.
+install_deps() {
+  local stamp="node_modules/.lock-sha"
+  local want
+  want="$(sha256sum package-lock.json | cut -d' ' -f1)"
+  if [ -d node_modules ] && [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$want" ]; then
+    echo "deps unchanged ($(basename "$PWD")), skipping npm ci"
+  else
+    npm ci --no-audit --no-fund
+    echo "$want" > "$stamp"
+  fi
+}
+
 echo "--- Pulling latest code ---"
 git pull --ff-only origin main
 
 echo "--- Building server ---"
 cd "$SERVER_DIR"
-npm ci
+install_deps
 # Build into a temp dir first so a failing tsc never leaves a half-written dist/.
 # set -e already aborts the deploy on failure, but this keeps the running dist intact.
 rm -rf dist.new
@@ -34,8 +48,12 @@ fi
 
 echo "--- Building client ---"
 cd "$CLIENT_DIR"
-npm ci
-npm run build
+install_deps
+# Same temp-dir swap as the server: a failed build never blanks the live site.
+rm -rf dist.new
+npm run build -- --outDir dist.new
+rm -rf dist
+mv dist.new dist
 
 echo "--- Seeding admin user (idempotent) ---"
 cd "$SERVER_DIR"

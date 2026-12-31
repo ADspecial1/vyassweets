@@ -59,7 +59,26 @@ curl -fsSL https://raw.githubusercontent.com/ADspecial1/vyassweets/main/deploy/b
 
 (or `sudo certbot --nginx -d vyassweets.com -d www.vyassweets.com --redirect`).
 
-## 6. GitHub Actions
+## Deploy (fast path)
+
+From your machine, on `main` with everything committed:
+
+```bash
+bash deploy/ship.sh            # push + build + restart + live health check
+bash deploy/ship.sh --no-push  # redeploy origin/main as-is
+```
+
+`deploy.sh` skips `npm ci` when a package-lock is unchanged and builds both
+apps into `dist.new` before swapping, so a failed build never takes the site down.
+
+## Private repo
+
+The VM pulls over SSH with a read-only deploy key (`~/.ssh/github_deploy` on
+the VM, added under repo Settings → Deploy keys). For a fresh VM, create that
+key + `~/.ssh/config` (Host github.com → IdentityFile) first, add the public
+key to GitHub, then `scp deploy/bootstrap-vm.sh` to the VM and run it.
+
+## 6. GitHub Actions (optional — ship.sh does the same)
 
 Repo → Settings → Secrets and variables → Actions:
 

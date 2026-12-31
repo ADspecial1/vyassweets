@@ -3,3 +3,5 @@ server/.env
 server/dist/
 client/dist/
 sweets-app/
+server/dist.new/
+client/dist.new/
