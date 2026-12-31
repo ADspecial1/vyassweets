@@ -19,7 +19,7 @@ set -euo pipefail
 RG="${RG:-vyassweets-rg}"
 LOCATION="${LOCATION:-centralindia}"
 VM="${VM:-vyassweets-vm}"
-VM_SIZE="${VM_SIZE:-Standard_B2s}"          # 2 vCPU / 4 GiB: builds client+server comfortably
+VM_SIZE="${VM_SIZE:-Standard_B2als_v2}"     # 2 vCPU / 4 GiB (B2s not offered in centralindia)
 ADMIN_USER="${ADMIN_USER:-azureuser}"
 OS_DISK_GB="${OS_DISK_GB:-30}"
 STORAGE="${STORAGE:-vyassweetsmedia}"       # globally unique, 3-24 lowercase alnum
@@ -61,7 +61,7 @@ else
   az vm create \
     -g "$RG" -n "$VM" -l "$LOCATION" \
     --image "$IMAGE" --size "$VM_SIZE" \
-    --admin-username "$ADMIN_USER" --ssh-key-values "$SSH_KEY.pub" \
+    --admin-username "$ADMIN_USER" --ssh-key-values "$(cat "$SSH_KEY.pub")" \
     --authentication-type ssh \
     --public-ip-sku Standard --public-ip-address-allocation static \
     --os-disk-size-gb "$OS_DISK_GB" --storage-sku StandardSSD_LRS \
