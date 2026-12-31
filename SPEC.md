@@ -9,7 +9,7 @@ Reference doc. Read on demand, not every turn.
 {
   name: string (req, unique),
   slug: string (req, unique, indexed),
-  image: string (S3 URL),
+  image: string (Azure Blob URL),
   description?: string,
   displayOrder: number (default 0),
   active: boolean (default true),
@@ -25,7 +25,7 @@ Reference doc. Read on demand, not every turn.
   categoryId: ObjectId ref Category (req, indexed),
   description: string,
   shortDescription?: string,
-  images: string[] (1..5 S3 URLs),
+  images: string[] (1..5 Azure Blob URLs),
   price: number (paise, req),         // selling price
   mrp: number (paise, req),           // strikethrough price
   weight: number (req),               // numeric
@@ -48,7 +48,7 @@ Note: `price` is final price after product-level discount. Discount object kept 
 ### Banner
 ```ts
 {
-  image: string (req, S3 URL),
+  image: string (req, Azure Blob URL),
   title?: string,
   subtitle?: string,
   ctaText?: string,
@@ -260,10 +260,10 @@ CLIENT_ORIGIN=http://localhost:5173
 RAZORPAY_KEY_ID=rzp_test_...
 RAZORPAY_KEY_SECRET=...
 RAZORPAY_WEBHOOK_SECRET=...
-AWS_REGION=ap-south-1
-AWS_ACCESS_KEY_ID=...
-AWS_SECRET_ACCESS_KEY=...
-S3_BUCKET=sweets-app-media
+AZURE_STORAGE_ACCOUNT=vyassweetsmedia   # blank = local-disk uploads
+AZURE_STORAGE_KEY=...
+AZURE_STORAGE_CONTAINER=media
+AZURE_STORAGE_PUBLIC_URL=               # optional CDN base
 
 # client/.env
 VITE_API_BASE=http://localhost:5000/api

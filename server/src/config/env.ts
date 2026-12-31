@@ -35,10 +35,29 @@ const envSchema = z.object({
   RAZORPAY_KEY_ID: z.string().min(1),
   RAZORPAY_KEY_SECRET: z.string().min(1),
   RAZORPAY_WEBHOOK_SECRET: z.string().min(1),
-  AWS_REGION: z.string().min(1),
-  AWS_ACCESS_KEY_ID: z.string().min(1),
-  AWS_SECRET_ACCESS_KEY: z.string().min(1),
-  S3_BUCKET: z.string().min(1),
+  // Azure Blob Storage for admin media uploads. Optional as a group: set
+  // ACCOUNT + KEY to enable Blob; leave both blank to fall back to local disk
+  // (server/public/uploads, served at /uploads). Setting only one is an error.
+  AZURE_STORAGE_ACCOUNT: z
+    .string()
+    .regex(/^[a-z0-9]{3,24}$/, 'AZURE_STORAGE_ACCOUNT must be 3-24 lowercase letters/digits')
+    .optional(),
+  AZURE_STORAGE_KEY: z.string().min(1).optional(),
+  AZURE_STORAGE_CONTAINER: z
+    .string()
+    .regex(/^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){2,62}$/, 'Invalid AZURE_STORAGE_CONTAINER name')
+    .default('media'),
+  // Optional public base URL (e.g. an Azure Front Door / CDN endpoint) used in
+  // place of https://<account>.blob.core.windows.net/<container> for file URLs.
+  AZURE_STORAGE_PUBLIC_URL: z.string().url().optional(),
+}).superRefine((v, ctx) => {
+  if (Boolean(v.AZURE_STORAGE_ACCOUNT) !== Boolean(v.AZURE_STORAGE_KEY)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: [v.AZURE_STORAGE_ACCOUNT ? 'AZURE_STORAGE_KEY' : 'AZURE_STORAGE_ACCOUNT'],
+      message: 'Set both AZURE_STORAGE_ACCOUNT and AZURE_STORAGE_KEY, or neither',
+    });
+  }
 });
 
 // dotenv turns `KEY=` into `""`, but zod `.default()` only fires on `undefined`.
@@ -50,7 +69,9 @@ const cleanedEnv = Object.fromEntries(
 const parsed = envSchema.safeParse(cleanedEnv);
 
 if (!parsed.success) {
-  const missing = parsed.error.issues.map((i) => i.path.join('.')).join(', ');
+  const missing = parsed.error.issues
+    .map((i) => `${i.path.join('.')} (${i.message})`)
+    .join(', ');
   throw new Error(`Missing or invalid env vars: ${missing}`);
 }
 

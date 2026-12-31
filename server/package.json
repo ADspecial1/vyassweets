@@ -13,13 +13,15 @@
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
     "verify:admin": "tsx src/scripts/verifyAdmin.ts",
     "seed:menu": "tsx src/scripts/seedMenu.ts",
-    "seed:missing": "tsx src/scripts/addMissingProducts.ts"
+    "seed:missing": "tsx src/scripts/addMissingProducts.ts",
+    "migrate:uploads": "tsx src/scripts/migrateUploadsToBlob.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@azure/storage-blob": "^12.34.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",

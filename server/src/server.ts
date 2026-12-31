@@ -11,6 +11,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { logger } from './lib/logger.js';
 import { ensureAdmin } from './lib/ensureAdmin.js';
+import { verifyBlobStorage } from './services/storage.js';
 import authRouter from './routes/auth.js';
 import adminCategoriesRouter from './routes/admin/categories.js';
 import adminProductsRouter from './routes/admin/products.js';
@@ -98,6 +99,11 @@ async function start() {
   // Self-heal the admin on the DB we actually connected to (prevents the
   // working-local / 403-on-prod admin login caused by an unseeded prod DB).
   await ensureAdmin();
+  // Media storage check: a bad key/container must be loud in logs, but must not
+  // take the storefront down — only admin uploads depend on it.
+  await verifyBlobStorage()
+    .then((mode) => logger.info(`Media storage: ${mode === 'ok' ? 'Azure Blob' : 'local disk (/uploads)'}`))
+    .catch((err: unknown) => logger.error(err, 'Azure Blob Storage check failed — admin uploads will fail'));
   app.listen(env.PORT, () => {
     logger.info(`Server running on port ${env.PORT}`);
   });

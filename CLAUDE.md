@@ -5,7 +5,7 @@
 
 ## Project
 
-E-commerce webapp for sweets, namkeen, and packaged food. Customer storefront + admin dashboard. India-based, INR, Razorpay payments. Hosted on AWS EC2.
+E-commerce webapp for sweets, namkeen, and packaged food. Customer storefront + admin dashboard. India-based, INR, Razorpay payments. Hosted on an Azure VM (Ubuntu 24.04, Central India); media in Azure Blob Storage.
 
 ## Stack — fixed, do not substitute
 
@@ -19,13 +19,13 @@ E-commerce webapp for sweets, namkeen, and packaged food. Customer storefront + 
 | DB | MongoDB + Mongoose |
 | Validation | Zod (shared types between client/server via `/shared` if simple) |
 | Auth | JWT in httpOnly cookie. bcrypt rounds=12 |
-| Files | Multer memory → AWS S3 (presigned PUT URL pattern) |
+| Files | Multer → Azure Blob Storage (`@azure/storage-blob`); 60s SAS PUT URL for direct uploads; local-disk fallback when unset |
 | Payment | Razorpay Orders API + signature verify + webhook |
 | Process | PM2 |
 | Web server | Nginx reverse proxy + Let's Encrypt |
 | CI | GitHub Actions → SSH deploy |
 
-**Do not use:** Firebase, Stripe, Next.js, Redux, MUI, styled-components, MongoDB Realm, Yarn (use npm), CRA.
+**Do not use:** AWS (S3/EC2 — migrated off), Firebase, Stripe, Next.js, Redux, MUI, styled-components, MongoDB Realm, Yarn (use npm), CRA.
 
 ## Repo layout
 
@@ -46,7 +46,7 @@ sweets-app/
 │       ├── routes/       # express routers, one file per resource
 │       ├── controllers/
 │       ├── middleware/   # auth.ts, admin.ts, validate.ts, error.ts
-│       ├── services/     # razorpay.ts, s3.ts
+│       ├── services/     # razorpay.ts, storage.ts (Azure Blob)
 │       ├── lib/          # jwt, hash, logger
 │       ├── config/       # env loader (zod-validated)
 │       └── server.ts
@@ -74,7 +74,7 @@ sweets-app/
 4. Admin routes behind `requireAdmin` middleware (checks `req.user.role === 'admin'`).
 5. JWT in httpOnly + secure + sameSite=lax cookie. CSRF: rely on sameSite + Origin check on mutations.
 6. Helmet, CORS whitelist, express-rate-limit on auth routes (5 req/min), Mongo sanitize.
-7. S3 presigned URLs only issued to admin role, expire in 60s.
+7. Blob SAS upload URLs only issued to admin role: single blob, create/write only, HTTPS only, expire in 60s.
 8. `.env` never committed. `.env.example` committed.
 
 ## Commands

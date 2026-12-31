@@ -2,16 +2,18 @@
 
 set -euo pipefail
 
-APP_DIR="/home/ubuntu/sweets-app"
+# Repo root = parent of this script's dir; works for any VM user (azureuser, ubuntu, ...).
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_DIR="$APP_DIR/server"
 CLIENT_DIR="$APP_DIR/client"
 PM2_APP="vyas-sweets-api"
 HEALTH_URL="http://127.0.0.1:5000/api/health"
 
 cd "$APP_DIR"
+mkdir -p "$HOME/logs"
 
 echo "--- Pulling latest code ---"
-git pull origin main
+git pull --ff-only origin main
 
 echo "--- Building server ---"
 cd "$SERVER_DIR"

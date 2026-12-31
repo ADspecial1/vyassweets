@@ -1,3 +1,9 @@
+const path = require('path');
+const os = require('os');
+
+// Logs live in ~/logs of whichever user runs PM2 (azureuser on the Azure VM).
+const LOG_DIR = path.join(os.homedir(), 'logs');
+
 module.exports = {
   apps: [
     {
@@ -14,9 +20,8 @@ module.exports = {
         NODE_ENV: 'production',
         PORT: 5000,
       },
-      // Logs go to these files on EC2
-      out_file: '/home/ubuntu/logs/api-out.log',
-      error_file: '/home/ubuntu/logs/api-error.log',
+      out_file: path.join(LOG_DIR, 'api-out.log'),
+      error_file: path.join(LOG_DIR, 'api-error.log'),
       log_date_format: 'YYYY-MM-DD HH:mm:ss',
     },
   ],

@@ -35,20 +35,20 @@ Acceptance:
 
 ---
 
-## Phase 2 — Catalog models + admin CRUD + S3 upload
+## Phase 2 — Catalog models + admin CRUD + Azure Blob upload
 
 ```
-Read SPEC sections 1 (Category, Product, Banner), 2 (Admin endpoints), 5 (AWS env).
+Read SPEC sections 1 (Category, Product, Banner), 2 (Admin endpoints), 5 (Azure storage env).
 
 1. Models: Category, Product, Banner per SPEC. Slug auto-generation pre-save hook. Indexes per SPEC §6.
-2. `src/services/s3.ts` — AWS SDK v3 (@aws-sdk/client-s3, @aws-sdk/s3-request-presigner). Function `getPresignedUploadUrl({contentType, ext})` returns `{uploadUrl, fileUrl}`. Key format: `uploads/${year}/${month}/${uuid}.${ext}`. ContentType allowlist: image/jpeg, image/png, image/webp. URL expires in 60s.
+2. `src/services/storage.ts` — `@azure/storage-blob`. Function `getPresignedUploadUrl({contentType, ext})` returns `{uploadUrl, fileUrl, headers, expiresAt}` (SAS, create+write, 60s). Blob name: `uploads/${year}/${month}/${uuid}.${ext}`. ContentType allowlist: image/jpeg, image/png, image/webp, image/avif, video/mp4, video/webm.
 3. Routes `src/routes/admin/categories.ts`, `admin/products.ts`, `admin/banners.ts`. Full CRUD. All behind `requireAdmin`.
 4. Route `POST /api/admin/upload-url` returns presigned URL.
 5. Zod schemas per resource. Strict — reject unknown fields.
 6. Seed script `src/scripts/seedAdmin.ts` — creates one admin user from env `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
 
 Acceptance:
-- Admin can: create category, get presigned URL, PUT image to S3, create product referencing the URL and category, list/edit/delete all three resources
+- Admin can: create category, get presigned URL, PUT image to Azure Blob, create product referencing the URL and category, list/edit/delete all three resources
 - Non-admin user gets 403 on admin routes
 - Slug auto-generated and unique
 - Document curl in `docs/phase2.md`
@@ -126,7 +126,7 @@ Read SPEC §3 admin pages, §2 admin endpoints.
 
 1. `<AdminLayout>` — sidebar nav (Dashboard, Categories, Products, Banners, Coupons, Orders, Users), top bar with admin name + logout. Route guard `<RequireAdmin>`.
 2. Dashboard skeleton — KPI cards (placeholder data until Phase 9), recent orders table fetched from /admin/orders.
-3. Categories page: table (name, image, order, active toggle, actions). Create/Edit modal with image upload using S3 presigned URL flow:
+3. Categories page: table (name, image, order, active toggle, actions). Create/Edit modal with image upload using the Blob SAS URL flow:
    - On file select: request /admin/upload-url, PUT file to returned uploadUrl with progress, save fileUrl to form.
    - Reusable `<ImageUpload>` component.
 4. Products page: table with category filter + search. Create/Edit form: category dropdown, name, SKU, description, price (rupees input → convert to paise), MRP, weight, unit, stock, multi-image upload (up to 5), discount (type + value + active), tags chip input, featured toggle, active toggle.
@@ -136,7 +136,7 @@ Read SPEC §3 admin pages, §2 admin endpoints.
 
 Acceptance:
 - Admin can fully manage categories, products, banners, coupons end-to-end
-- Image uploads land in S3 and product cards on customer site show them
+- Image uploads land in Azure Blob and product cards on customer site show them
 - All forms validate client-side via Zod + react-hook-form
 ```
 
@@ -253,10 +253,10 @@ Read CLAUDE.md "Stack" — host section.
    - On push to main
    - SSH via appleboy/ssh-action
    - Run deploy.sh
-   - Secrets: SSH_HOST, SSH_USER, SSH_KEY
+   - Secrets: VM_HOST, VM_USER, VM_SSH_KEY
 7. README.md root — quick start (dev) + deploy steps.
-8. MongoDB Atlas: ensure prod cluster, IP whitelist (EC2 elastic IP), separate DB user, strong password.
-9. S3 bucket: production bucket, CORS config for client origin, public-read on `uploads/*`, IAM user with PutObject + GetObject only.
+8. MongoDB Atlas: ensure prod cluster, IP whitelist (Azure VM static public IP), separate DB user, strong password.
+9. Azure Storage: `deploy/azure/provision.sh` creates the account + `media` container (anonymous blob read, no list) + Blob CORS for the client origins. Server holds the account key; browsers only ever get 60s single-blob SAS URLs.
 10. Razorpay: switch to live keys in prod env. Configure webhook URL `https://yourdomain.com/api/webhooks/razorpay` with secret.
 
 Acceptance:
