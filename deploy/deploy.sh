@@ -58,8 +58,15 @@ mv dist.new dist
 echo "--- Seeding admin user (idempotent) ---"
 cd "$SERVER_DIR"
 # seedAdmin reads env via dotenv; load the prod env file so ADMIN_* / MONGO_URI resolve.
-if [ -f /etc/sweets-app/.env ]; then
-  set -a; . /etc/sweets-app/.env; set +a
+# Parse KEY=VALUE lines literally — NOT `source`: values like MONGO_URI contain
+# `&`, which the shell would treat as "run in background" and drop the var.
+if [ -r /etc/sweets-app/.env ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    case "$line" in ''|'#'*) continue ;; esac
+    [[ "$line" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]] || continue
+    export "$line"
+  done < /etc/sweets-app/.env
 fi
 node dist/scripts/seedAdmin.js
 
