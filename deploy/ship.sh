@@ -22,9 +22,11 @@ if [ "${1:-}" != "--no-push" ]; then
     echo "On '$branch' — switch to main (or use --no-push)." >&2
     exit 1
   fi
-  if ! git diff --quiet || ! git diff --cached --quiet; then
+  # .claude/ holds local tool settings, never deployed — ignore it here.
+  dirty="$(git status --porcelain --untracked-files=no -- . ':!.claude')"
+  if [ -n "$dirty" ]; then
     echo "Uncommitted changes — commit them first (only committed code deploys)." >&2
-    git status --short >&2
+    echo "$dirty" >&2
     exit 1
   fi
   echo "--- Pushing main ---"
